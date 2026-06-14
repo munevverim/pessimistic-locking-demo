@@ -1,0 +1,27 @@
+# Pessimistic Locking Demo
+
+Bu proje, Spring Boot ve Spring Data JPA kullanarak pessimistic locking mekanizmasını basit bir stok azaltma senaryosu üzerinden göstermektedir.
+
+## Kullanılan Teknolojiler
+
+- Java 17 / 21
+- Spring Boot
+- Spring Web
+- Spring Data JPA
+- H2 Database
+- Lombok
+
+## Proje Amacı
+
+Aynı ürüne aynı anda birden fazla istek geldiğinde stok değerinin hatalı güncellenmesini engellemek.
+
+## Pessimistic Lock Nedir?
+
+Pessimistic lock, bir veriyi okurken ilgili satırı kilitleyerek başka transaction’ların aynı satırı değiştirmesini engeller.
+
+Bu projede kullanılan repository metodu:
+
+
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query("SELECT p FROM Product p WHERE p.id = :id")
+Optional<Product> findByIdWithPessimisticLock(@Param("id") Long id);
